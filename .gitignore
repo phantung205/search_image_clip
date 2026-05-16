@@ -1,0 +1,29 @@
+#python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+dist/
+build/
+
+
+# 🔹 Virtual environment
+venv/
+.env/
+.envrc/
+*.env
+
+
+# 🔹 IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# data
+data/
+
+# indexes
+indexes/
