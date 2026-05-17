@@ -1,0 +1,6 @@
+faiss-cpu
+sentence_transformers
+Pillow
+numpy
+matplotlib
+tqdm
