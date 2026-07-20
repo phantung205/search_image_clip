@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>search image</title>
+
+    <link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
+
+</head>
+<body>
+    <h1>search image</h1>
+    {% if error %}
+        <p style="color:red">{{ error }}</p>
+    {% endif %}
+    <form action="/search" method="post" enctype="multipart/form-data">
+        <div>
+            <label>mời bạn chọn số lượng: </label>
+            <input type="number" name="number" step="1" min="1" max="100" value="{{ top_k if top_k else 5 }}" required>
+        </div>
+        <div>
+            <label>nhập vào nội dung: </label>
+            <input type="text" name="text" placeholder="mời bạn nhập vào "  >
+        </div>
+        <div>
+            <label>mời bạn chọn ảnh:</label>
+            <input type="file" name="image" accept=".jpg,.png,.jpeg">
+        </div>
+        <div>
+            <button type="submit">tìm kiếm</button>
+        </div>
+    </form>
+
+
+    {% if image_results %}
+        <hr>
+        {% if query_image %}
+            <h2>Ảnh truy vấn</h2>
+            <p>số lượng: {{top_k}}</p>
+            <img src="{{ url_for('search.uploaded_image', filename=query_image) }}" width="300">
+        {% endif %}
+
+        <h2>Result Search Image</h2>
+        {% for img in image_results %}
+            <img src="{{ url_for('search.dataset_image', filename=img) }}" width="250">
+        {% endfor %}
+    {% endif %}
+
+    {% if text_results %}
+        <hr>
+        {% if text %}
+            <h2>nội dung truy vấn : {{text}}</h2>
+            <p>số lượng: {{top_k}}</p>
+        {% endif %}
+
+        <h2>result Search Text</h2>
+        {% for img in text_results %}
+            <p>{{ img }}</p>
+
+            <p>{{ url_for('search.dataset_image', filename=img) }}</p>
+
+            <img src="{{ url_for('search.dataset_image', filename=img) }}" width="250">
+        {% endfor %}
+    {% endif %}
+
+</body>
+</html>

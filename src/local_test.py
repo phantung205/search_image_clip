@@ -1,7 +1,7 @@
 from src.search_engine import ImageSearchEngine
 import matplotlib.pyplot as plt
 from PIL import Image
-
+import os
 
 def visualize(query, results):
 
@@ -9,7 +9,13 @@ def visualize(query, results):
 
     plt.subplot(1, len(results)+1, 1)
     plt.title("Query")
-    plt.text(0.5,0.5,query,ha="center",va="center")
+
+    # nếu là ảnh
+    if isinstance(query, str) and os.path.exists(query):
+        plt.imshow(Image.open(query))
+    else:
+        plt.text(0.5, 0.5, query, ha="center", va="center")
+
     plt.axis("off")
 
     for i, img_path in enumerate(results):

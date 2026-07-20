@@ -24,3 +24,9 @@ index_dir = os.path.join(root_project,"indexes")
 index_file = os.path.join(index_dir,"image_index.faiss")
 # lưu lại các id -> tên ảnh
 image_mapping_file = os.path.join(index_dir,"image_files.txt")
+
+
+#------------------------
+# directory upload for user
+#------------------------
+upload_folder = os.path.join(root_project,"uploads")
