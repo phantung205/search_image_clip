@@ -32,11 +32,11 @@ def search():
                                    text_results=None,query_image=None,text=None, top_k=top_k)
 
         if has_image and has_text:
-            image_results, query_image = search_service.predict_image(image, model, top_k)
+            image_results, query_image = search_service.search_image(image, model, top_k)
             text_results = search_service.predict_text(text, model, top_k)
 
         elif has_image:
-            image_results, query_image = search_service.predict_image(image, model, top_k)
+            image_results, query_image = search_service.search_image(image, model, top_k)
 
         elif has_text:
             text_results = search_service.predict_text(text, model, top_k)

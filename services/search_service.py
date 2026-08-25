@@ -7,7 +7,7 @@ from deploy import inference
 uploads = config.upload_folder
 
 
-def predict_image(file,model,k_top=5):
+def search_image(file,model,k_top=5):
     image_name = file.filename
 
 
@@ -19,7 +19,7 @@ def predict_image(file,model,k_top=5):
     save_path = os.path.join(uploads,new_name)
     file.save(save_path)
 
-    results = inference.predict_image(save_path,model,k_top)
+    results = inference.search_image(save_path,model,k_top)
 
     results = [
         os.path.basename(path)
@@ -29,7 +29,7 @@ def predict_image(file,model,k_top=5):
     return results, new_name
 
 def predict_text(text,model,k_top=5):
-    results = inference.predict_text(text, model, k_top)
+    results = inference.search_text(text, model, k_top)
 
     print("Before basename:", results)
 
